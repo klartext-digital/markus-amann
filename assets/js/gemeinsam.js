@@ -39,7 +39,7 @@
     var t=p.querySelector('.nav-tafel'), nr=nav.getBoundingClientRect(), ar=p.querySelector('.nav-haupt').getBoundingClientRect();
     var w=t.offsetWidth, h=t.offsetHeight;
     var x=ar.left+ar.width/2-w/2-nr.left;
-    x=Math.max(16-nr.left,Math.min(innerWidth-16-w-nr.left,x));
+    x=Math.max(24-nr.left,Math.min(innerWidth-24-w-nr.left,x));
     var war=offen, richtung=war?(punkte.indexOf(p)>punkte.indexOf(war)?1:-1):0;
     t.style.transition='none'; t.style.setProperty('--tx',x+'px'); t.style.setProperty('--rein',(richtung*28)+'px'); void t.offsetWidth; t.style.transition='';
     if(war){
