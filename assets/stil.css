@@ -899,7 +899,7 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
 .fuss-unten{border-top-color:rgba(42,100,144,.18);color:rgba(26,26,26,.72)}
 .fuss a:hover,.fuss a:focus-visible{color:var(--blau);text-decoration:underline;text-underline-offset:3px}
 .fuss-marke{display:inline-block}
-.fuss-marke img{display:block;width:200px;height:auto}
+.fuss-marke img{display:block;width:clamp(250px,24vw,330px);height:auto;margin-left:calc(clamp(250px,24vw,330px) * -.03)}
 .fuss .agentur img{filter:brightness(0)}
 
 /* ───── Bereichsfarben (Auftraggeber 07.12.2026) ─────
