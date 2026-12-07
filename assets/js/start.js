@@ -9,8 +9,6 @@
   if(!bewegt){
     html.classList.remove('bewegt');
     var held=document.querySelector('.held');
-    var io=new IntersectionObserver(function(e){kopf.classList.toggle('ist-hell',!e[0].isIntersecting);},{rootMargin:'-80px 0px 0px 0px'});
-    io.observe(held);
     return;
   }
 
@@ -65,7 +63,6 @@
     trigger:'.szene',start:'top top',end:'bottom bottom',scrub:.7,animation:tl,
     onUpdate:function(st){
       var an=st.progress>=anAb;
-      kopf.classList.toggle('ist-hell',an);
       schalter.setAttribute('aria-checked',an?'true':'false');
     }
   });
@@ -116,7 +113,6 @@
     scrollTrigger:{trigger:'.ablauf',start:'top bottom',end:'bottom top',scrub:true}});
 
   /* Kopf hell halten, sobald die Szene vorbei ist */
-  ScrollTrigger.create({trigger:'.raeume',start:'top 80px',end:'max',onToggle:function(st){if(st.isActive)kopf.classList.add('ist-hell');}});
 
   /* Notbremse: falls Animationen nicht laufen, nach 3 s sichtbar schalten */
   setTimeout(function(){
