@@ -185,10 +185,18 @@ html.bewegt .schalter .griff{transform:none}
 .raeume{padding:clamp(24px,3vw,48px) var(--pad) var(--sec-y);background:var(--bg)}
 .raeume-raster{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
 .raum{--akzent:var(--orange);position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:min(84vh,780px);padding:clamp(24px,2.6vw,40px);border-radius:var(--r-lg);overflow:hidden;color:var(--hell);text-decoration:none;isolation:isolate;transition:transform var(--t-slow) var(--ease)}
-.raum--sc{--akzent:var(--blau-hell)}
+.raum{--schatten:var(--dunkel-warm)}
+.raum--sc{--akzent:var(--blau-hell);--schatten:16,36,54}
+/* Farbstimmung je Raum (Auftraggeber 07.12.2026: links wirkte grünlich, rechts rötlich).
+   Praxis: Grünstich aus dem Fensterlicht warm ziehen. Supervision: kühl, leicht ins Markenblau. */
+.raum--pp .raum-bild{filter:sepia(.22) saturate(.9) hue-rotate(-8deg)}
+.raum--sc .raum-bild{filter:saturate(.82) contrast(1.02)}
+.raum--pp{background:rgb(var(--dunkel-warm))}
+.raum--sc{background:rgb(16,36,54)}
+.raum--sc .raum-bild{opacity:.9}
 .raum-bild,.raum::before,.raum::after{position:absolute;inset:0;z-index:-1}
 .raum-bild{width:100%;height:100%;object-fit:cover;object-position:var(--bildpos,50% 40%);z-index:-2;transition:transform 1.1s var(--ease)}
-.raum::before{content:"";background:linear-gradient(180deg,rgba(var(--dunkel-warm),.6) 0%,rgba(var(--dunkel-warm),0) 30%,rgba(var(--dunkel-warm),0) 42%,rgba(var(--dunkel-warm),.62) 62%,rgba(var(--dunkel-warm),.9) 100%)}
+.raum::before{content:"";background:linear-gradient(180deg,rgba(var(--schatten),.6) 0%,rgba(var(--schatten),0) 30%,rgba(var(--schatten),0) 42%,rgba(var(--schatten),.62) 62%,rgba(var(--schatten),.9) 100%)}
 .raum::after{content:"";border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(250,249,245,0);transition:box-shadow var(--t-base) var(--ease)}
 .raum:hover,.raum:focus-visible{transform:translateY(-5px)}
 .raum:hover .raum-bild,.raum:focus-visible .raum-bild{transform:scale(1.045)}
@@ -736,9 +744,9 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
 .raum--quer{min-height:clamp(440px,56vh,560px)}
 .raum--quer .raum-unten{max-width:560px}
 @media (min-width:901px){
-  .raum--quer.raum--sc::before{background:linear-gradient(90deg,rgba(var(--dunkel-warm),.86) 0%,rgba(var(--dunkel-warm),.62) 36%,rgba(var(--dunkel-warm),0) 68%)}
+  .raum--quer.raum--sc::before{background:linear-gradient(90deg,rgba(var(--schatten),.86) 0%,rgba(var(--schatten),.62) 36%,rgba(var(--schatten),0) 68%)}
   .raum--quer.raum--pp{align-items:flex-end;text-align:right}
-  .raum--quer.raum--pp::before{background:linear-gradient(270deg,rgba(var(--dunkel-warm),.86) 0%,rgba(var(--dunkel-warm),.62) 36%,rgba(var(--dunkel-warm),0) 68%)}
+  .raum--quer.raum--pp::before{background:linear-gradient(270deg,rgba(var(--schatten),.86) 0%,rgba(var(--schatten),.62) 36%,rgba(var(--schatten),0) 68%)}
   .raum--quer.raum--pp .raum-themen{justify-content:flex-end}
   .raum--quer.raum--pp .raum-unten p{margin-left:auto}
   .raum--quer.raum--pp .raum-weiter{flex-direction:row}
@@ -830,7 +838,7 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
   .lauf li{grid-template-columns:minmax(0,1fr);gap:2px}
   .raeume-raster{grid-template-columns:1fr}
   .raum{min-height:min(620px,140vw)}
-  .raum::before{background:linear-gradient(180deg,rgba(var(--dunkel-warm),.62) 0%,rgba(var(--dunkel-warm),0) 28%,rgba(var(--dunkel-warm),0) 34%,rgba(var(--dunkel-warm),.72) 56%,rgba(var(--dunkel-warm),.93) 100%)}
+  .raum::before{background:linear-gradient(180deg,rgba(var(--schatten),.62) 0%,rgba(var(--schatten),0) 28%,rgba(var(--schatten),0) 34%,rgba(var(--schatten),.72) 56%,rgba(var(--schatten),.93) 100%)}
   .sk{grid-template-columns:1fr;gap:18px}
   .merkmal{grid-template-columns:44px minmax(0,1fr);gap:10px 16px}
   .merkmal>p,.merkmal-text{grid-column:2}
