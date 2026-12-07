@@ -407,6 +407,14 @@ section[id]{scroll-margin-top:calc(var(--kopf-h) + 12px)}
 .denk-karte:hover .dk-pfeil,.denk-karte:focus-visible .dk-pfeil{background:var(--blau);border-color:var(--blau);color:var(--hell)}
 .denk-karte--gross:hover .dk-pfeil,.denk-karte--gross:focus-visible .dk-pfeil{background:var(--orange-hell);color:var(--ink)}
 .denk-karte:hover .dk-pfeil svg,.denk-karte:focus-visible .dk-pfeil svg{transform:translateX(3px)}
+/* Unter jedem Beitrag: die anderen Beiträge */
+.mehr-denk{padding:var(--sec-y) var(--pad);border-top:1px solid var(--line)}
+.mehr-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,3vw,44px)}
+.mehr-kopf h2{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1}
+.mehr-kopf h2 span{color:var(--blau)}
+.denk-raster--mehr{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+.denk-raster--mehr>li:first-child{grid-row:auto}
+.denk-raster--mehr .denk-karte{min-height:300px}
 @media (max-width:1180px){
   .denk-raster{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}
   .denk-raster>li:first-child{grid-row:auto;grid-column:1/-1}
