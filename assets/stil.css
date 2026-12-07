@@ -969,3 +969,18 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
 .podcast-buehne .pb-lead{color:rgba(26,26,26,.78)}
 .folge{background:rgba(250,249,245,.82);border:1px solid rgba(250,249,245,.9)}
 .folge-nr{background:var(--orange-hell)}
+
+/* ───── Menü: Bereiche dezent farblich getrennt (Auftraggeber 07.12.2026) ─────
+   Praxis = warm (Hellorange-Tönung, oranger Knopf mit dunkler Schrift), Supervision = blau (bleibt wie gehabt). */
+.nav-tafel--pp .nt-intro{background:var(--warm-hell);box-shadow:inset 0 0 0 1px rgba(248,127,56,.16)}
+.nav-tafel--pp .nt-ueberblick{background:var(--orange);color:var(--ink)}
+.nav-tafel--pp .nt-ueberblick:hover,.nav-tafel--pp .nt-ueberblick:focus-visible{background:var(--orange-hell);color:var(--ink)}
+.nav-tafel--pp .nt-eintrag:hover,.nav-tafel--pp .nt-eintrag:focus-visible{background:var(--warm-hell)}
+.nav-tafel--pp .nt-eintrag[aria-current="page"]{background:color-mix(in srgb,var(--orange-hell) 10%,var(--bg))}
+.nav-tafel--pp .nt-bild{background:var(--orange-hell);box-shadow:0 0 0 1px rgba(248,127,56,.22)}
+.nav-tafel--sc .nt-intro{background:var(--tint);box-shadow:inset 0 0 0 1px rgba(42,100,144,.12)}
+.nav-punkt--sc .nav-haupt::after{background:var(--blau)}
+.hauptnav:has(.nav-punkt--pp.ist-offen) .nav-pille{background:var(--warm)}
+.hauptnav:has(.nav-punkt--sc.ist-offen) .nav-pille{background:var(--tint)}
+.mm-gruppe--pp .mm-unter a{border-color:rgba(248,127,56,.34)}
+.mm-gruppe--sc .mm-unter a{border-color:rgba(42,100,144,.24)}
