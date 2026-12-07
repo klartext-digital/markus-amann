@@ -901,3 +901,63 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
 .fuss-marke{display:inline-block}
 .fuss-marke img{display:block;width:200px;height:auto}
 .fuss .agentur img{filter:brightness(0)}
+
+/* ───── Bereichsfarben (Auftraggeber 07.12.2026) ─────
+   Philosophische Praxis = warm (Hellorange-Verläufe), Supervision & Coaching = blau,
+   allgemeine Seiten (Blog, Über mich, Termine, Kontakt) = warm mit blauen Ankern wie die Startseite.
+   Orange nie als Schrift auf Hell, keine knalligen Orangeflächen. */
+.bereich-pp .b-wahl,.bereich-pp .s-kopf,.bereich-allg .s-kopf,.bereich-sc .b-wahl,.bereich-sc .s-kopf{background:transparent}
+:is(.bereich-pp,.bereich-allg) :is(.abschnitt--flaeche,.abschnitt--dunkel){background:var(--warm-hell)}
+:is(.bereich-pp,.bereich-allg) .abschnitt--dunkel{--line:rgba(26,26,26,.1)}
+.bereich-pp .b-karte:hover,.bereich-pp .b-karte:focus-visible{background:var(--warm-hell)}
+.bereich-pp .b-karte-bild,.bereich-allg .b-karte-bild{background:var(--warm-hell)}
+
+/* Leitsatz: Praxis als warmer Verlauf mit dunkler Schrift, Supervision bleibt blau */
+.bereich-pp .motto--dunkel{background:linear-gradient(160deg,var(--warm) 0%,color-mix(in srgb,var(--orange-hell) 64%,var(--bg)) 100%);color:var(--ink);--hell-mut:rgba(26,26,26,.72);--txt-mut:rgba(26,26,26,.72);--line:rgba(26,26,26,.12)}
+.bereich-pp .motto--dunkel .motto-text{color:var(--ink)}
+.bereich-pp .motto--dunkel cite{color:rgba(26,26,26,.72)}
+
+/* Kontaktband: Praxis warm, blauer Knopf als Anker */
+.bereich-pp .kontakt-band{background:linear-gradient(120deg,var(--warm) 0%,color-mix(in srgb,var(--orange-hell) 66%,var(--bg)) 100%);color:var(--ink)}
+.bereich-pp .kb-satz span{color:var(--blau)}
+.bereich-pp .kb-tel{color:var(--ink);background-image:linear-gradient(var(--blau),var(--blau))}
+.bereich-pp .kontakt-band .knopf--orange{--k-bg:var(--blau);--k-fg:var(--hell)}
+.bereich-pp .kontakt-band .knopf--orange:hover,.bereich-pp .kontakt-band .knopf--orange:focus-visible{--k-bg:var(--ink);--k-fg:var(--hell)}
+
+/* Fuss: Supervision kühl-hell statt warm */
+.bereich-sc .fuss{background:linear-gradient(180deg,var(--tint) 0%,color-mix(in srgb,#7FB8D9 24%,var(--bg)) 100%);border-top-color:rgba(42,100,144,.14)}
+
+/* ───── Flächen-System „Inseln“ (Auftraggeber 07.12.2026: nichts soll ineinander verschwimmen, mehr Struktur) ─────
+   Grundfläche bleibt Warmweiss. Jede farbige Fläche ist eine abgerundete Insel mit Abstand zum Rand,
+   Verläufe nur INNERHALB einer Insel, nie ins Warmweiss auslaufend. Rhythmus Startseite:
+   Titelbild · Räume (hell) · Haltung (Blau-Insel) · Über (hell) · Gemeinsam nachdenken (hell, warme Tafeln)
+   · Podcast (Hellorange-Insel) · Denkraum (hell) · Ablauf (Hellblau-Insel) · Kontakt (hell) · Fuss (Insel).
+   Orange als Akzent: offener Kreis (Logo-Motiv) in den Inseln, Podcast-Fläche in Hellorange. */
+:root{--insel:clamp(8px,1.1vw,16px);--r-insel:clamp(22px,2.6vw,40px)}
+:is(.haltung,.podcast-buehne,.ablauf,.kontakt-band,.motto--dunkel,.abschnitt--flaeche,.abschnitt--dunkel,.abschnitt--blau,.fuss){
+  margin:var(--insel);border-radius:var(--r-insel);
+  padding-left:max(16px,calc(var(--pad) - var(--insel)));padding-right:max(16px,calc(var(--pad) - var(--insel)));
+  position:relative;isolation:isolate;overflow:clip}
+.fuss{margin-top:0;border-top:0}
+
+/* offener Kreis als Akzent (Lücke wie im Signet): nur im Kontaktband, dort ist die Ecke oben rechts frei.
+   Nie über Text legen; schmal ausgeblendet. */
+@media (min-width:901px){
+  .kontakt-band::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(300px,26vw,420px);aspect-ratio:1;right:-5%;top:calc(clamp(300px,26vw,420px) * -.56);
+    border-radius:50%;border:1.5px solid rgba(248,127,56,.6);
+    -webkit-mask:conic-gradient(from 205deg,transparent 0 38deg,#000 38deg);mask:conic-gradient(from 205deg,transparent 0 38deg,#000 38deg)}
+  .bereich-pp .kontakt-band::before{border-color:rgba(248,127,56,.8)}
+}
+
+/* Gemeinsam nachdenken: helle Grundfläche, die Tafeln tragen die Wärme */
+.termine{background:var(--bg)}
+.treff-tafel{background:var(--warm-hell);box-shadow:inset 0 0 0 1px rgba(248,127,56,.2)}
+.termine .treff-naechstes{background:rgba(250,249,245,.6)}
+
+/* Podcast: eigene Hellorange-Insel, deutlich abgesetzt */
+.podcast-buehne{background:radial-gradient(90% 120% at 22% 50%,color-mix(in srgb,var(--orange-hell) 62%,var(--bg)) 0%,var(--orange-hell) 70%)}
+.podcast-buehne .pb-cover::before,.podcast-buehne .pb-cover::after{border-color:rgba(250,249,245,.85)}
+.podcast-buehne .pb-etikett{color:var(--ink)}
+.podcast-buehne .pb-lead{color:rgba(26,26,26,.78)}
+.folge{background:rgba(250,249,245,.82);border:1px solid rgba(250,249,245,.9)}
+.folge-nr{background:var(--orange-hell)}
