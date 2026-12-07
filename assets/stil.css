@@ -16,7 +16,7 @@
   /* Wärme aus den Orangetönen des Logos (07.12.2026): nur als helle Flächen und Verläufe, nie knallig */
   --warm:color-mix(in srgb,var(--orange-hell) 20%,var(--bg));
   --warm-hell:color-mix(in srgb,var(--orange-hell) 11%,var(--bg));
-  --dunkel-warm:38,24,16;  /* helle Blautönung als Fläche (statt Schwarz, 02.12.2026) */
+  --dunkel-warm:26,26,26;  /* Schleier/Schatten aus dem Marken-Dunkel 1A1A1A; nie Braun (07.12.2026) */
   /* Neutral */
   --bg:#FAF9F5;
   --ink:#1A1A1A;
@@ -1058,3 +1058,13 @@ body:has(.kontakt-band) .fuss{border-top:0;padding-top:clamp(40px,4.4vw,64px)}
 .nav-tafel--pp .nt-intro{background:color-mix(in srgb,var(--orange) 16%,rgb(var(--dunkel-warm)))}
 .kopf.ist-hell .nav-punkt--pp.ist-offen .nav-haupt,.nav-punkt--pp.ist-offen .nav-haupt{color:var(--ink)}
 .nav-tafel .nt-bild{box-shadow:0 0 0 1.5px var(--bc)}
+
+/* ── Kein Braun (Auftraggeber 07.12.2026): Praxis-Menü nur aus Logo-Farben ── */
+.nav-tafel--pp{--bc-text:var(--ink)}
+.nav-tafel--pp .nt-intro{background:var(--orange-hell)}
+.nav-tafel--pp .nt-titel{color:var(--ink)}
+.nav-tafel--pp .nt-unter{color:rgba(26,26,26,.72)}
+.nav-tafel--pp .nt-lead{color:rgba(26,26,26,.84)}
+.nav-tafel--pp .nt-ueberblick{background:var(--ink);color:var(--hell)}
+.nav-tafel--pp .nt-ueberblick:hover,.nav-tafel--pp .nt-ueberblick:focus-visible{background:var(--orange);color:var(--ink)}
+.nav-tafel--pp .nt-pfeil{color:var(--orange)}
