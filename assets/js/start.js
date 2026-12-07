@@ -124,4 +124,9 @@
       if(getComputedStyle(el).opacity==='0' && el.getBoundingClientRect().top<innerHeight){gsap.set(el,{autoAlpha:1,y:0});}
     });
   },3000);
+  /* Podcast: Schallringe und Wellen laufen nur, solange die Bühne im Blick ist (keine Dauerlast) */
+  var pb=document.querySelector('.podcast-buehne');
+  if(pb&&window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    new IntersectionObserver(function(e){pb.classList.toggle('laeuft',e[0].isIntersecting&&!document.hidden);}).observe(pb);
+  }
 })();
