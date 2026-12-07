@@ -1024,3 +1024,37 @@ body:has(.kontakt-band) .fuss{border-top:0;padding-top:clamp(40px,4.4vw,64px)}
 .b-karte-name{overflow-wrap:break-word;hyphens:auto}
 
 .b-karte-kenn{overflow-wrap:break-word;hyphens:auto}
+
+/* ── Menü-Tafeln kräftiger (07.12.2026): Praxis = warmes Dunkel + Orange, Supervision = Blau ── */
+.nav-tafel--pp{--bc:var(--orange);--bc-text:color-mix(in srgb,var(--orange) 55%,var(--ink));--bc-flaeche:color-mix(in srgb,var(--orange-hell) 16%,var(--bg))}
+.nav-tafel--sc{--bc:var(--blau);--bc-text:var(--blau);--bc-flaeche:color-mix(in srgb,var(--blau-hell) 18%,var(--bg))}
+.nav-tafel--pp .nt-intro{background:rgb(var(--dunkel-warm));box-shadow:none}
+.nav-tafel--sc .nt-intro{background:var(--blau);box-shadow:none}
+.nav-tafel :is(.nt-titel){color:var(--hell)}
+.nav-tafel .nt-unter{color:rgba(250,249,245,.72)}
+.nav-tafel .nt-lead{color:rgba(250,249,245,.84)}
+.nav-tafel--pp .nt-titel::before{background:var(--orange);width:10px;height:10px}
+.nav-tafel--sc .nt-titel::before{background:var(--blau-hell);width:10px;height:10px}
+.nav-tafel--sc .nt-ueberblick{background:var(--hell);color:var(--blau)}
+.nav-tafel--sc .nt-ueberblick:hover,.nav-tafel--sc .nt-ueberblick:focus-visible{background:var(--blau-hell);color:var(--ink)}
+/* Einträge: Bildrahmen, Kennzeile und Hover in der Bereichsfarbe */
+.nav-tafel .nt-bild{background:var(--bc-flaeche);box-shadow:0 0 0 2px var(--bc)}
+.nav-tafel .nt-kenn{color:var(--bc-text);font-weight:600}
+.nav-tafel .nt-pfeil{color:var(--bc-text)}
+.nav-tafel .nt-eintrag{box-shadow:inset 0 0 0 1px transparent;transition:background var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.nav-tafel .nt-eintrag:hover,.nav-tafel .nt-eintrag:focus-visible{background:var(--bc-flaeche);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bc) 45%,transparent)}
+.nav-tafel .nt-eintrag[aria-current="page"]{background:var(--bc-flaeche)}
+.nav-tafel .nt-eintrag[aria-current="page"] .nt-name{color:var(--bc-text)}
+/* Auslöser oben: Pille in der Bereichsfarbe */
+.hauptnav:has(.nav-punkt--pp.ist-offen) .nav-pille{background:color-mix(in srgb,var(--orange-hell) 42%,var(--bg))}
+.hauptnav:has(.nav-punkt--sc.ist-offen) .nav-pille{background:color-mix(in srgb,var(--blau-hell) 40%,var(--bg))}
+.nav-punkt--pp.ist-offen .nav-haupt{color:var(--ink)}
+.nav-punkt--sc.ist-offen .nav-haupt{color:var(--ink)}
+/* Handy-Menü: Gruppen klar getönt */
+.mm-gruppe--pp .mm-unter a{border-color:rgba(248,127,56,.6);background:color-mix(in srgb,var(--orange-hell) 14%,var(--bg))}
+.mm-gruppe--sc .mm-unter a{border-color:rgba(42,100,144,.45);background:color-mix(in srgb,var(--blau-hell) 16%,var(--bg))}
+.mm-gruppe .mm-haupt::before{width:11px;height:11px}
+.mm-gruppe--sc .mm-haupt::before{background:var(--blau)}
+.nav-tafel--pp .nt-intro{background:color-mix(in srgb,var(--orange) 16%,rgb(var(--dunkel-warm)))}
+.kopf.ist-hell .nav-punkt--pp.ist-offen .nav-haupt,.nav-punkt--pp.ist-offen .nav-haupt{color:var(--ink)}
+.nav-tafel .nt-bild{box-shadow:0 0 0 1.5px var(--bc)}
