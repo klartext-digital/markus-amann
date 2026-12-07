@@ -112,6 +112,23 @@
   gsap.fromTo('.ablauf-bild img',{yPercent:-4,scale:1.08},{yPercent:4,scale:1.08,ease:'none',
     scrollTrigger:{trigger:'.ablauf',start:'top bottom',end:'bottom top',scrub:true}});
 
+  /* Ablauf: die Linie zeichnet sich beim Scrollen, Nummern werden nacheinander orange */
+  var weg=document.querySelector('.weg');
+  if(weg){
+    var wl=weg.querySelector('.weg-linie'), ws=[].slice.call(weg.querySelectorAll('.schritt'));
+    var wegStand=function(p){
+      weg.style.setProperty('--weg',p.toFixed(3));
+      var r=wl.getBoundingClientRect(), quer=r.width>r.height;
+      ws.forEach(function(s){
+        var n=s.querySelector('.nr').getBoundingClientRect();
+        var pos=quer?(n.left+n.width/2-r.left)/r.width:(n.top+n.height/2-r.top)/r.height;
+        s.classList.toggle('ist-dran',p>=pos-.02);
+      });
+    };
+    wegStand(0);
+    ScrollTrigger.create({trigger:weg,start:'top 78%',end:'bottom 60%',scrub:.5,onUpdate:function(st){wegStand(st.progress);},onRefresh:function(st){wegStand(st.progress);}});
+  }
+
   /* Kopf hell halten, sobald die Szene vorbei ist */
 
   /* Notbremse: falls Animationen nicht laufen, nach 3 s sichtbar schalten */

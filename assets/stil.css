@@ -1068,3 +1068,56 @@ body:has(.kontakt-band) .fuss{border-top:0;padding-top:clamp(40px,4.4vw,64px)}
 .nav-tafel--pp .nt-ueberblick{background:var(--ink);color:var(--hell)}
 .nav-tafel--pp .nt-ueberblick:hover,.nav-tafel--pp .nt-ueberblick:focus-visible{background:var(--orange);color:var(--ink)}
 .nav-tafel--pp .nt-pfeil{color:var(--orange)}
+
+/* ── Raum-Karte Praxis: gleichwertiger Farblook wie Supervision (Blau) → hier Orange, kein Grünstich ── */
+.raum--pp{background:var(--orange)}
+.raum--pp .raum-bild{opacity:.74}
+.raum--pp{--schatten:26,26,26}
+
+/* ── Ablauf neu (07.12.2026): Panorama des Raums + Weg in vier Schritten ── */
+.ablauf{background:transparent;margin:0;border-radius:0;overflow:visible;padding-left:var(--pad);padding-right:var(--pad)}
+.ablauf-kopf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
+.ablauf .ablauf-notiz{padding-top:0;border-top:0;justify-self:end;max-width:40ch;font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.55;color:var(--txt-mut)}
+.ablauf-bild{position:relative;top:auto;margin:0;aspect-ratio:2.35/1;border-radius:var(--r-insel);overflow:hidden}
+.ablauf-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.weg{--wp:clamp(22px,3vw,48px);--wt:clamp(28px,3vw,44px);position:relative;z-index:1;margin:calc(-1 * clamp(36px,4vw,64px)) clamp(12px,3vw,48px) 0;padding:var(--wt) var(--wp) clamp(30px,3vw,44px);background:#fff;border-radius:calc(var(--r-insel) - 6px);box-shadow:0 1px 0 rgba(42,100,144,.08),0 34px 80px -46px rgba(42,100,144,.45)}
+.weg .schritte{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,44px);position:relative;z-index:1}
+.weg .schritt{display:block;padding:0;border:0}
+.weg .schritt .nr{width:48px;height:48px;margin-bottom:clamp(16px,1.6vw,22px);background:#fff;border:1.5px solid rgba(42,100,144,.32);color:var(--blau);font-size:1.1rem;transition:background .45s var(--ease),border-color .45s var(--ease),color .45s var(--ease),transform .45s var(--ease)}
+.weg .schritt.ist-dran .nr{background:var(--orange);border-color:var(--orange);color:var(--ink);transform:scale(1.06)}
+.weg .schritt h3{font-size:clamp(1.2rem,1.45vw,1.45rem);line-height:1.15}
+.weg .schritt p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--txt-mut);max-width:32ch}
+.weg-linie{position:absolute;left:calc(var(--wp) + 24px);right:var(--wp);top:calc(var(--wt) + 23px);height:2px;border-radius:2px;background:rgba(42,100,144,.14)}
+.weg-fuellung{position:absolute;inset:0;border-radius:inherit;background:var(--orange);transform-origin:left center;transform:scaleX(var(--weg,1))}
+@media (max-width:900px){
+  .ablauf-kopf{grid-template-columns:minmax(0,1fr)}
+  .ablauf .ablauf-notiz{justify-self:start}
+  .ablauf-bild{aspect-ratio:4/3}
+  .ablauf-bild img{object-position:50% 70%}
+  .weg{margin:-28px 8px 0}
+  .weg .schritte{grid-template-columns:minmax(0,1fr);gap:26px}
+  .weg .schritt{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 18px;align-content:start}
+  .weg .schritt p{margin-top:6px}
+  .weg .schritt .nr{grid-row:1/3;margin:0}
+  .weg .schritt h3{align-self:center;padding-top:10px}
+  .weg-linie{left:calc(var(--wp) + 23px);right:auto;top:calc(var(--wt) + 24px);bottom:calc(clamp(30px,3vw,44px) + 40px);width:2px;height:auto}
+  .weg-fuellung{transform-origin:center top;transform:scaleY(var(--weg,1))}
+}
+
+/* ── Seitenende: Kontakt getönt, Fuss als blauer Abschluss (07.12.2026, „alles einfarbig gräulich“) ── */
+.kontakt{background:var(--tint);margin:var(--insel);border-radius:var(--r-insel);padding-left:max(16px,calc(var(--pad) - var(--insel)));padding-right:max(16px,calc(var(--pad) - var(--insel)))}
+.fuss{--hell:#FAF9F5;--hell-mut:rgba(250,249,245,.8);--txt-mut:rgba(250,249,245,.8);--line:rgba(250,249,245,.16);
+  margin:var(--insel);margin-top:0;border-radius:var(--r-insel);border-top:0;background:var(--blau);color:var(--hell-mut);
+  padding-left:max(16px,calc(var(--pad) - var(--insel)));padding-right:max(16px,calc(var(--pad) - var(--insel)))}
+.fuss h4{color:var(--hell)}
+.fuss a{color:var(--hell-mut)}
+.fuss a:hover,.fuss a:focus-visible{color:var(--hell);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--orange)}
+.fuss-unten{border-top-color:rgba(250,249,245,.16);color:rgba(250,249,245,.7)}
+.fuss .agentur img{filter:none}
+body:has(.kontakt-band) .fuss{padding-top:0}
+body:has(.kontakt-band) .kontakt-band{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+body:has(.kontakt-band) .fuss{border-top-left-radius:0;border-top-right-radius:0}
+body:has(.kontakt-band) .fuss-raster{border-top:1px solid rgba(250,249,245,.16);padding-top:clamp(40px,4vw,60px)}
+
+/* Letzter Menüeintrag gleich breit wie die anderen (Auftraggeber 07.12.2026) */
+.nt-liste li:last-child:nth-child(odd){grid-column:auto}

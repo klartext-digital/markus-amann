@@ -106,7 +106,7 @@
   }
 
   /* Ablauf: nur EIN Schritt leuchtet, der der Bildmitte am nächsten ist */
-  var schritte=document.querySelectorAll('.schritt');
+  var schritte=document.querySelectorAll('.schritt:not(.weg .schritt)');
   if(schritte.length&&'IntersectionObserver' in window){
     var sichtbar=new Set();
     var markiere=function(){
