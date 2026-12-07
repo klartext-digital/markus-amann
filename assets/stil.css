@@ -14,8 +14,8 @@
   --orange-hell:#FCBE91;
   --tint:color-mix(in srgb,var(--blau-hell) 13%,var(--bg));
   /* Wärme aus den Orangetönen des Logos (07.12.2026): nur als helle Flächen und Verläufe, nie knallig */
-  --warm:color-mix(in srgb,var(--orange-hell) 34%,var(--bg));
-  --warm-hell:color-mix(in srgb,var(--orange-hell) 15%,var(--bg));
+  --warm:color-mix(in srgb,var(--orange-hell) 20%,var(--bg));
+  --warm-hell:color-mix(in srgb,var(--orange-hell) 11%,var(--bg));
   --dunkel-warm:38,24,16;  /* helle Blautönung als Fläche (statt Schwarz, 02.12.2026) */
   /* Neutral */
   --bg:#FAF9F5;
@@ -920,19 +920,12 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
 .bereich-pp .b-karte-bild,.bereich-allg .b-karte-bild{background:var(--warm-hell)}
 
 /* Leitsatz: Praxis als warmer Verlauf mit dunkler Schrift, Supervision bleibt blau */
-.bereich-pp .motto--dunkel{background:linear-gradient(160deg,var(--warm) 0%,color-mix(in srgb,var(--orange-hell) 64%,var(--bg)) 100%);color:var(--ink);--hell-mut:rgba(26,26,26,.72);--txt-mut:rgba(26,26,26,.72);--line:rgba(26,26,26,.12)}
+.bereich-pp .motto--dunkel{background:var(--warm-hell);color:var(--ink);--hell-mut:rgba(26,26,26,.72);--txt-mut:rgba(26,26,26,.72);--line:rgba(26,26,26,.12)}
 .bereich-pp .motto--dunkel .motto-text{color:var(--ink)}
 .bereich-pp .motto--dunkel cite{color:rgba(26,26,26,.72)}
 
-/* Kontaktband: Praxis warm, blauer Knopf als Anker */
-.bereich-pp .kontakt-band{background:linear-gradient(120deg,var(--warm) 0%,color-mix(in srgb,var(--orange-hell) 66%,var(--bg)) 100%);color:var(--ink)}
-.bereich-pp .kb-satz span{color:var(--blau)}
-.bereich-pp .kb-tel{color:var(--ink);background-image:linear-gradient(var(--blau),var(--blau))}
-.bereich-pp .kontakt-band .knopf--orange{--k-bg:var(--blau);--k-fg:var(--hell)}
-.bereich-pp .kontakt-band .knopf--orange:hover,.bereich-pp .kontakt-band .knopf--orange:focus-visible{--k-bg:var(--ink);--k-fg:var(--hell)}
-
 /* Fuss: Supervision kühl-hell statt warm */
-.bereich-sc .fuss{background:linear-gradient(180deg,var(--tint) 0%,color-mix(in srgb,#7FB8D9 24%,var(--bg)) 100%);border-top-color:rgba(42,100,144,.14)}
+
 
 /* ───── Flächen-System „Inseln“ (Auftraggeber 07.12.2026: nichts soll ineinander verschwimmen, mehr Struktur) ─────
    Grundfläche bleibt Warmweiss. Jede farbige Fläche ist eine abgerundete Insel mit Abstand zum Rand,
@@ -947,27 +940,12 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
   position:relative;isolation:isolate;overflow:clip}
 .fuss{margin-top:0;border-top:0}
 
-/* offener Kreis als Akzent (Lücke wie im Signet): nur im Kontaktband, dort ist die Ecke oben rechts frei.
-   Nie über Text legen; schmal ausgeblendet. */
-@media (min-width:901px){
-  .kontakt-band::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(300px,26vw,420px);aspect-ratio:1;right:-5%;top:calc(clamp(300px,26vw,420px) * -.56);
-    border-radius:50%;border:1.5px solid rgba(248,127,56,.6);
-    -webkit-mask:conic-gradient(from 205deg,transparent 0 38deg,#000 38deg);mask:conic-gradient(from 205deg,transparent 0 38deg,#000 38deg)}
-  .bereich-pp .kontakt-band::before{border-color:rgba(248,127,56,.8)}
-}
-
 /* Gemeinsam nachdenken: helle Grundfläche, die Tafeln tragen die Wärme */
 .termine{background:var(--bg)}
 .treff-tafel{background:var(--warm-hell);box-shadow:inset 0 0 0 1px rgba(248,127,56,.2)}
 .termine .treff-naechstes{background:rgba(250,249,245,.6)}
 
 /* Podcast: eigene Hellorange-Insel, deutlich abgesetzt */
-.podcast-buehne{background:radial-gradient(90% 120% at 22% 50%,color-mix(in srgb,var(--orange-hell) 62%,var(--bg)) 0%,var(--orange-hell) 70%)}
-.podcast-buehne .pb-cover::before,.podcast-buehne .pb-cover::after{border-color:rgba(250,249,245,.85)}
-.podcast-buehne .pb-etikett{color:var(--ink)}
-.podcast-buehne .pb-lead{color:rgba(26,26,26,.78)}
-.folge{background:rgba(250,249,245,.82);border:1px solid rgba(250,249,245,.9)}
-.folge-nr{background:var(--orange-hell)}
 
 /* ───── Menü: Bereiche dezent farblich getrennt (Auftraggeber 07.12.2026) ─────
    Praxis = warm (Hellorange-Tönung, oranger Knopf mit dunkler Schrift), Supervision = blau (bleibt wie gehabt). */
@@ -994,3 +972,55 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
 :is(.haltung,.podcast-buehne,.ablauf,.kontakt-band,.motto--dunkel,.abschnitt--flaeche,.abschnitt--dunkel,.abschnitt--blau){padding-top:var(--sec-insel);padding-bottom:var(--sec-insel)}
 .s-kopf + :is(.abschnitt,.motto,.termine,.kontakt,.artikel):not(.abschnitt--flaeche,.abschnitt--dunkel,.abschnitt--blau,.motto--dunkel){padding-top:clamp(4px,.8vw,12px)}
 .s-kopf--bereich{padding-bottom:clamp(36px,4vw,60px)}
+
+/* ───── Bereichs-Kacheln oben kompakt (Auftraggeber 07.12.2026: „etwas kleiner, weniger dominant“) ─────
+   Kleines Bild links, Text daneben; gewählte Kachel nur in Bereichsfarbe getönt statt voll Blau. */
+.b-karte{flex-direction:row;align-items:center;gap:12px;padding:6px 12px 6px 6px;border-radius:14px}
+.b-karte-bild{flex:none;width:clamp(56px,4.8vw,72px);aspect-ratio:4/3;border-radius:9px}
+.b-karte-text{padding:0;gap:2px;min-width:0}
+.b-karte-name{font-size:clamp(.9rem,1vw,1rem);line-height:1.2}
+.b-karte-kenn{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.b-karte:hover .b-karte-bild img,.b-karte:focus-visible .b-karte-bild img{transform:scale(1.06)}
+.b-karte[aria-current="page"]{background:var(--tint);border-color:rgba(42,100,144,.38);color:var(--ink)}
+.b-karte[aria-current="page"] .b-karte-kenn{color:var(--txt-mut)}
+.bereich-pp .b-karte[aria-current="page"]{background:var(--warm);border-color:rgba(248,127,56,.5)}
+.b-karte[aria-current="page"] .b-karte-bild::after{top:5px;left:5px;width:8px;height:8px;box-shadow:0 0 0 2px var(--hell)}
+.bereich-sc .b-karte[aria-current="page"] .b-karte-bild::after{background:var(--blau)}
+@media (max-width:900px){
+  .b-karte{padding:5px 10px 5px 5px;gap:10px}
+  .b-karte-text{padding:0}
+}
+
+/* ───── Farbkorrektur (Auftraggeber 07.12.2026: „nirgends orange Akzente, alles fleischrosa“, „schlechte Übergänge“) ─────
+   Hellorange nur noch ganz schwach als Creme-Ton (--warm 20 %, --warm-hell 11 %), nie als Pfirsich-Fläche.
+   Echtes Orange #F87F38 dafür sichtbar als Akzent: Knöpfe, Punkte, Strich über jedem Abschnittstitel, Podcast-Nummern.
+   Kontaktband überall Blau mit orangem Knopf (Logo-Paarung Blau/Orange). Fuss ohne eigene Insel, sauber abgesetzt. */
+
+/* Strich über den Abschnittstiteln: Orange, im Supervisions-Bereich Blau */
+:is(.abschnitt,.sk,.ueber,.termine,.denk-kopf,.ablauf,.kontakt,.haltung,.mehr-kopf,.weiter-kopf,.podcast-buehne) h2::before{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--orange);margin-bottom:clamp(16px,1.6vw,24px)}
+.bereich-sc :is(.abschnitt,.weiter-kopf) h2::before{background:var(--blau)}
+.bereich-sc .abschnitt--blau h2::before{background:var(--blau-hell)}
+
+/* Podcast: eigene blaue Insel, Orange als Akzent */
+.podcast-buehne{background:var(--blau);color:var(--hell)}
+.podcast-buehne h2 span{color:var(--orange-hell)}
+.podcast-buehne .pb-etikett{color:var(--hell)}
+.podcast-buehne .pb-lead{color:rgba(250,249,245,.86)}
+.podcast-buehne .pb-cover::before,.podcast-buehne .pb-cover::after{border-color:rgba(248,127,56,.7)}
+.podcast-buehne .pb-cover img{box-shadow:0 44px 80px -34px rgba(8,20,32,.6),0 14px 28px -14px rgba(8,20,32,.35)}
+.folge{background:rgba(250,249,245,.07);border:1px solid rgba(250,249,245,.16)}
+.folge-titel{color:var(--hell)}
+.folge-info,.folge-dauer{color:rgba(250,249,245,.72)}
+.folge-nr{background:var(--orange);color:var(--ink)}
+
+/* Fuss: keine Insel mehr, volle Breite auf Warmweiss, feine Linie oben */
+.fuss{margin:0;border-radius:0;background:var(--bg);border-top:1px solid var(--line);padding-left:var(--pad);padding-right:var(--pad)}
+/* Wo das blaue Kontaktband direkt vor dem Fuss steht, grenzt es selbst ab: keine zweite Linie darunter */
+body:has(.kontakt-band) .fuss{border-top:0;padding-top:clamp(40px,4.4vw,64px)}
+@media (max-width:760px){
+  .b-karten{grid-auto-columns:minmax(210px,64vw)}
+  .b-karte-bild{width:52px}
+}
+.b-karte-name{overflow-wrap:break-word;hyphens:auto}
+
+.b-karte-kenn{overflow-wrap:break-word;hyphens:auto}
