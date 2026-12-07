@@ -191,7 +191,7 @@ html.bewegt .schalter .griff{transform:none}
 .raum:hover::after,.raum:focus-visible::after{box-shadow:inset 0 0 0 1.5px var(--akzent)}
 .raum-fuer{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--hell)}
 .raum-fuer::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--akzent)}
-.raum h3{margin-top:16px;font-size:clamp(2.2rem,3.6vw,3.6rem);line-height:.98}
+.raum h3,.raum h2{margin-top:16px;font-size:clamp(2.2rem,3.6vw,3.6rem);line-height:.98}
 .raum-unten{display:grid;gap:20px}
 .raum-unten p{font-size:clamp(1rem,1.1vw,1.08rem);color:var(--hell-mut);max-width:44ch}
 .raum-themen{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
@@ -591,6 +591,17 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
 .motto cite::before{content:"";width:28px;height:1.5px;background:var(--orange);flex:none}
 
 /* Bildkacheln (Weiter im Bereich, Übersichtsseiten) */
+/* Seitenende der Bereichsseiten: eine breite Karte für den anderen Raum (07.12.2026) */
+.raum--quer{min-height:clamp(440px,56vh,560px)}
+.raum--quer .raum-unten{max-width:560px}
+@media (min-width:901px){
+  .raum--quer.raum--sc::before{background:linear-gradient(90deg,rgba(10,16,22,.86) 0%,rgba(10,16,22,.62) 36%,rgba(10,16,22,0) 68%)}
+  .raum--quer.raum--pp{align-items:flex-end;text-align:right}
+  .raum--quer.raum--pp::before{background:linear-gradient(270deg,rgba(10,16,22,.86) 0%,rgba(10,16,22,.62) 36%,rgba(10,16,22,0) 68%)}
+  .raum--quer.raum--pp .raum-themen{justify-content:flex-end}
+  .raum--quer.raum--pp .raum-unten p{margin-left:auto}
+  .raum--quer.raum--pp .raum-weiter{flex-direction:row}
+}
 .weiter{padding:var(--sec-y) var(--pad);background:var(--bg);border-top:1px solid var(--line)}
 .weiter-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,3vw,44px)}
 .weiter h2{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.04}
@@ -716,6 +727,7 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
   .orte{grid-template-columns:1fr}
 }
 @media (max-width:420px){
+  .raum--quer .nur-breit{display:none}
   .nur-breit{display:none}
   .zitat-woerter{font-size:clamp(1.55rem,7.6vw,1.9rem);-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 5}
   .held-knoepfe .knopf{width:100%;justify-content:space-between}
