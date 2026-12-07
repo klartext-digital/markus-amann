@@ -984,3 +984,14 @@ html:not(.bewegt) .s-seite > .bn-raus,html:not(.bewegt) .s-seite > .bn-rein{opac
 .hauptnav:has(.nav-punkt--sc.ist-offen) .nav-pille{background:var(--tint)}
 .mm-gruppe--pp .mm-unter a{border-color:rgba(248,127,56,.34)}
 .mm-gruppe--sc .mm-unter a{border-color:rgba(42,100,144,.24)}
+
+/* ───── Abstände zwischen Abschnitten (Auftraggeber 07.12.2026: „überall die großen Leerräume“) ─────
+   Vorher hatte jeder Abschnitt oben und unten den vollen Abstand, aneinander gerechnet rund 250 px.
+   Jetzt zwei Werte: helle Abschnitte --sec-gap (an den Nachbarn addiert ca. 130 px), farbige Inseln
+   --sec-insel innen. Direkt unter dem Seitenkopf fast kein Zusatzabstand, der Kopf bringt seinen eigenen mit. */
+:root{--sec-gap:clamp(44px,4.6vw,72px);--sec-insel:clamp(48px,5.2vw,84px)}
+:is(.abschnitt,.motto,.weiter,.mehr-denk,.ueber,.termine,.blog,.kontakt,.artikel){padding-top:var(--sec-gap);padding-bottom:var(--sec-gap)}
+.raeume{padding-bottom:var(--sec-gap)}
+:is(.haltung,.podcast-buehne,.ablauf,.kontakt-band,.motto--dunkel,.abschnitt--flaeche,.abschnitt--dunkel,.abschnitt--blau){padding-top:var(--sec-insel);padding-bottom:var(--sec-insel)}
+.s-kopf + :is(.abschnitt,.motto,.termine,.kontakt,.artikel):not(.abschnitt--flaeche,.abschnitt--dunkel,.abschnitt--blau,.motto--dunkel){padding-top:clamp(4px,.8vw,12px)}
+.s-kopf--bereich{padding-bottom:clamp(36px,4vw,60px)}
