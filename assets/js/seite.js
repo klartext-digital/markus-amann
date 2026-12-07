@@ -1,5 +1,5 @@
 /* Unterseiten: weiches Scrollen, Einblenden, Bild-Mitschwimmen. Ohne Bewegung ist alles sofort sichtbar.
-   Bereichsleiste: Seiten wechseln an Ort und Stelle (wie Karten), die Adresse wechselt mit. */
+   Bereichsseiten: Karten oben wählen die Seite, nur der Teil darunter (#seite) wechselt, die Adresse wechselt mit. */
 (function(){
   var html=document.documentElement;
   var kopf=document.getElementById('kopf');
@@ -30,7 +30,8 @@
   function belebe(root,ersterAufruf){
     if(!bewegt){return;}
     if(ersterAufruf){
-      gsap.from('.s-kopf .pfad, .s-kopf h1, .s-etikett, .s-lead',{y:24,autoAlpha:0,duration:.9,ease:'power3.out',stagger:.08,delay:.05});
+      gsap.from('.s-kopf .pfad, .b-wahl-kopf, .s-kopf h1, .s-etikett, .s-lead',{y:24,autoAlpha:0,duration:.9,ease:'power3.out',stagger:.08,delay:.05});
+      gsap.from('.b-karten li',{y:18,autoAlpha:0,duration:.8,ease:'power3.out',stagger:.05,delay:.12});
     }
     var sb=root.querySelector('.s-bild');
     if(sb){
@@ -76,8 +77,22 @@
     html.classList.remove('bewegt');
   }
 
-  /* ───── Bereichsleiste: Wechsel an Ort und Stelle ───── */
-  if(!main||!window.fetch||!window.DOMParser||!history.pushState) return;
+  /* ───── Bereichsseiten: Wechsel an Ort und Stelle ───── */
+  var wahl=main&&main.querySelector('.b-wahl'), leiste=main&&main.querySelector('.bereichsnav'), seite=document.getElementById('seite');
+  if(!wahl||!leiste||!seite) return;
+
+  /* Schmale Leiste zeigen, sobald die Karten oben aus dem Blick sind */
+  function leisteZeigen(ja){
+    leiste.classList.toggle('ist-da',ja);
+    if(ja) leiste.removeAttribute('inert'); else leiste.setAttribute('inert','');
+  }
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(e){leisteZeigen(!e[0].isIntersecting);},{rootMargin:'-'+kopfH()+'px 0px 0px 0px'}).observe(wahl.querySelector('.b-karten')||wahl);
+  }
+
+  if(!window.fetch||!window.DOMParser||!history.pushState) return;
+  var pfade={};
+  wahl.querySelectorAll('.b-karte').forEach(function(a){pfade[new URL(a.href).pathname]=1;});
   var cache={};
   function holen(url){
     url=url.split('#')[0];
@@ -85,85 +100,92 @@
       .catch(function(err){delete cache[url]; throw err;});
     return cache[url];
   }
-  function leistenLink(t){return t&&t.closest?t.closest('.bereichsnav a'):null;}
-  /* Vorladen, sobald die Maus oder der Finger auf einen Reiter kommt */
+  /* Nur Links auf Seiten desselben Bereichs (Karten, Leiste, Querverweise im Text) */
+  function bereichsLink(t){
+    var a=t&&t.closest?t.closest('a[href]'):null;
+    if(!a||a.target||a.hasAttribute('download')||a.origin!==location.origin||!pfade[a.pathname]||a.hash) return null;
+    if(!main.contains(a)) return null;
+    return a;
+  }
   ['pointerover','touchstart','focusin'].forEach(function(ev){
-    document.addEventListener(ev,function(e){var a=leistenLink(e.target); if(a&&a.getAttribute('aria-current')!=='page') holen(a.href).catch(function(){});},{passive:true});
+    document.addEventListener(ev,function(e){var a=bereichsLink(e.target); if(a&&a.pathname!==location.pathname) holen(a.href).catch(function(){});},{passive:true});
   });
   document.addEventListener('click',function(e){
-    var a=leistenLink(e.target);
-    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.origin!==location.origin) return;
+    var a=bereichsLink(e.target);
+    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
     e.preventDefault();
-    if(a.getAttribute('aria-current')==='page') return;
-    wechsle(a.href,true);
+    if(a.pathname===location.pathname){ if(!a.closest('.b-wahl')) zumTitel(true); return; }
+    wechsle(a.href,true,a);
   });
   history.replaceState({bereich:1},'',location.href);
-  window.addEventListener('popstate',function(e){ if(e.state&&e.state.bereich) wechsle(location.href,false); });
+  window.addEventListener('popstate',function(e){ if(e.state&&e.state.bereich) wechsle(location.href,false,null); });
 
-  function markiereLeiste(leiste,url){
-    var pfad=new URL(url,location.href).pathname, aktiv=null;
-    leiste.querySelectorAll('a').forEach(function(x){
-      var ja=new URL(x.href).pathname===pfad;
-      if(ja){x.setAttribute('aria-current','page');aktiv=x;} else x.removeAttribute('aria-current');
+  function markiere(url){
+    var pfad=new URL(url,location.href).pathname;
+    document.querySelectorAll('.b-karte, .bereichsnav a, #kopf a[href], #mobilmenue a[href]').forEach(function(x){
+      if(x.closest('.nav-haupt')||x.classList.contains('nav-haupt')) return;
+      if(new URL(x.href).pathname===pfad) x.setAttribute('aria-current','page'); else x.removeAttribute('aria-current');
     });
-    return aktiv;
   }
-  function zeigeReiter(leiste){
-    var a=leiste.querySelector('a[aria-current="page"]'), box=leiste.querySelector('.innen');
-    if(!a||!box||box.scrollWidth<=box.clientWidth) return;
-    box.scrollLeft=a.offsetLeft-(box.clientWidth-a.offsetWidth)/2;
+  /* Gewählte Karte bzw. Pille in die Mitte ihrer Reihe holen (nur wenn die Reihe seitlich läuft) */
+  function mittig(box){
+    var a=box&&box.querySelector('[aria-current="page"]'); if(!a||box.scrollWidth<=box.clientWidth) return;
+    var el=a.closest('li')||a, l=el.offsetLeft-box.offsetLeft;
+    var ziel=l-(box.clientWidth-el.offsetWidth)/2;
+    if(box.scrollTo) box.scrollTo({left:ziel,behavior:bewegt?'smooth':'auto'}); else box.scrollLeft=ziel;
   }
-  function nachLeiste(leiste){
-    var out=[], n=leiste.nextElementSibling;
-    while(n){out.push(n);n=n.nextElementSibling;}
-    return out;
+  /* Neuer Titel muss im Blick stehen. Passt er zusammen mit den Karten auf den Schirm, ganz nach oben
+     (Übersicht + Titel), sonst direkt unter die schmale Leiste. Gesprungen wird, solange der Inhalt ausgeblendet ist. */
+  function zumTitel(weich){
+    var r=seite.getBoundingClientRect(), h=seite.querySelector('h1'), oben=kopfH();
+    var hb=h?h.getBoundingClientRect().bottom:r.top+200;
+    if(r.top>=oben-2 && hb<=innerHeight-16) return;
+    var y=(hb-r.top)+(window.scrollY+r.top)<=innerHeight-24 ? 0 : window.scrollY+r.top-oben-(leiste.offsetHeight||0)+1;
+    springe(Math.max(0,y),!!weich);
+  }
+  function ansage(text){
+    var el=document.getElementById('bn-ansage');
+    if(!el){el=document.createElement('p');el.id='bn-ansage';el.className='sr-only';el.setAttribute('aria-live','polite');document.body.appendChild(el);}
+    el.textContent=text;
   }
 
   var lauf=0;
-  function wechsle(url,neuerEintrag){
+  function wechsle(url,neuerEintrag,quelle){
     var nr=++lauf;
-    var leiste=main.querySelector('.bereichsnav');
-    if(!leiste){location.href=url;return;}
-    var fokusInLeiste=leiste.contains(document.activeElement);
-    markiereLeiste(leiste,url);
-    var alt=nachLeiste(leiste);
+    var fokusWar=quelle&&quelle===document.activeElement;
+    markiere(url);
+    mittig(wahl.querySelector('.b-karten')); mittig(leiste.querySelector('.innen'));
+    var alt=[].slice.call(seite.children);
     alt.forEach(function(el){el.classList.add('bn-raus');});
     var warte=new Promise(function(r){setTimeout(r,bewegt?170:0);});
     Promise.all([holen(url),warte]).then(function(werte){
       if(nr!==lauf) return;
       var doc=new DOMParser().parseFromString(werte[0],'text/html');
-      var neu=doc.getElementById('inhalt');
-      if(!neu||!neu.querySelector('.bereichsnav')){location.href=url;return;}
-      /* Kopfbild ist ausserhalb des Blicks: nicht vorrangig laden */
-      neu.querySelectorAll('.s-kopf img').forEach(function(i){i.loading='lazy';i.removeAttribute('fetchpriority');});
+      var neu=doc.getElementById('seite');
+      if(!neu){location.href=url;return;}
       if(bewegt) ScrollTrigger.getAll().forEach(function(t){t.kill();});
       var knoten=[].map.call(neu.childNodes,function(k){return document.importNode(k,true);});
-      main.replaceChildren.apply(main,knoten);
+      seite.replaceChildren.apply(seite,knoten);
       document.title=doc.title;
       var md=document.querySelector('meta[name="description"]'), nd=doc.querySelector('meta[name="description"]');
       if(md&&nd) md.setAttribute('content',nd.getAttribute('content'));
       if(neuerEintrag) history.pushState({bereich:1},'',url);
-      /* Menü oben: aktuelle Seite nachführen */
-      var pfad=new URL(url,location.href).pathname;
-      document.querySelectorAll('#kopf a[href], #mobilmenue a[href]').forEach(function(x){
-        if(x.closest('.nav-haupt')||x.classList.contains('nav-haupt')) return;
-        if(new URL(x.href).pathname===pfad) x.setAttribute('aria-current','page'); else x.removeAttribute('aria-current');
-      });
-      /* Leiste bleibt oben stehen, der neue Inhalt beginnt direkt darunter */
-      var nl=main.querySelector('.bereichsnav'), sk=main.querySelector('.s-kopf');
-      var y=sk?sk.getBoundingClientRect().bottom+window.scrollY-kopfH():0;
       if(lenis) lenis.resize();
-      springe(Math.max(0,y),false);
-      zeigeReiter(nl);
-      var rein=nachLeiste(nl);
+      zumTitel(false);
+      var rein=[].slice.call(seite.children);
       rein.forEach(function(el){el.classList.add('bn-rein');});
-      belebe(main,false);
-      if(bewegt) ScrollTrigger.refresh();
+      belebe(seite,false);
+      if(bewegt){
+        ScrollTrigger.refresh();
+        gsap.from(seite.querySelectorAll('.s-kopf h1, .s-kopf .s-lead'),{y:16,duration:.6,ease:'power3.out',stagger:.06});
+      }
       requestAnimationFrame(function(){requestAnimationFrame(function(){rein.forEach(function(el){el.classList.add('bn-weich');el.classList.remove('bn-rein');}); setTimeout(function(){rein.forEach(function(el){el.classList.remove('bn-weich');});},650);});});
-      if(fokusInLeiste){var fa=nl.querySelector('a[aria-current="page"]'); if(fa) fa.focus({preventScroll:true});}
-      var ansage=document.getElementById('bn-ansage');
-      if(!ansage){ansage=document.createElement('p');ansage.id='bn-ansage';ansage.className='sr-only';ansage.setAttribute('aria-live','polite');document.body.appendChild(ansage);}
-      ansage.textContent=doc.title;
+      if(fokusWar){
+        var h=seite.querySelector('h1');
+        if(quelle.closest('.b-wahl, .bereichsnav')) quelle.focus({preventScroll:true});
+        else if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+      }
+      ansage(doc.title);
     }).catch(function(){location.href=url;});
   }
 })();
