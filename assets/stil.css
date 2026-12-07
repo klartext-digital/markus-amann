@@ -188,9 +188,8 @@ html.bewegt .schalter .griff{transform:none}
 .raum{--schatten:var(--dunkel-warm)}
 .raum--sc{--akzent:var(--blau-hell);--schatten:16,36,54}
 /* Farbstimmung je Raum (Auftraggeber 07.12.2026: links wirkte grünlich, rechts rötlich).
-   Praxis: Grünstich aus dem Fensterlicht warm ziehen. Supervision: kühl, leicht ins Markenblau. */
-.raum--pp .raum-bild{filter:sepia(.22) saturate(.9) hue-rotate(-8deg)}
-.raum--sc .raum-bild{filter:saturate(.82) contrast(1.02)}
+   Nur über den Schatten-Verlauf (--schatten) und beim Supervisionsfoto eine leichte Blau-Unterlage.
+   Fotos selbst NIE entsättigen (Graufilter am Praxisfoto wurde sofort bemängelt). */
 .raum--pp{background:rgb(var(--dunkel-warm))}
 .raum--sc{background:rgb(16,36,54)}
 .raum--sc .raum-bild{opacity:.9}
