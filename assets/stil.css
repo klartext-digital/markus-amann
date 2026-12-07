@@ -1121,3 +1121,8 @@ body:has(.kontakt-band) .fuss-raster{border-top:1px solid rgba(250,249,245,.16);
 
 /* Letzter Menüeintrag gleich breit wie die anderen (Auftraggeber 07.12.2026) */
 .nt-liste li:last-child:nth-child(odd){grid-column:auto}
+
+/* Raum-Karte Praxis: KEIN Einfärben des ganzen Fotos (Auftraggeber 07.12.2026). Gleicher Orange-Teal-Look wie Supervision:
+   Foto bleibt natürlich, nur die Schatten und der Verlauf sind tiefblau; Orange kommt aus Hauttönen, Büchern, Punkt und Knopf. */
+.raum--pp{background:rgb(16,36,54);--schatten:16,36,54}
+.raum--pp .raum-bild{opacity:.9}
