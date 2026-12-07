@@ -1126,3 +1126,26 @@ body:has(.kontakt-band) .fuss-raster{border-top:1px solid rgba(250,249,245,.16);
    Foto bleibt natürlich, nur die Schatten und der Verlauf sind tiefblau; Orange kommt aus Hauttönen, Büchern, Punkt und Knopf. */
 .raum--pp{background:rgb(16,36,54);--schatten:16,36,54}
 .raum--pp .raum-bild{opacity:.9}
+
+/* ── Praxis-Seiten: Kontaktband auf dem Raumfoto im Orange-Teal-Look (Auftraggeber 07.12.2026) ──
+   Foto natürlich, Schatten tiefblau wie die Raum-Karten; danach der blaue Fuss als eigener Abschluss. */
+.bereich-pp .kontakt-band{
+  background:
+    linear-gradient(90deg,rgba(16,36,54,.9) 0%,rgba(16,36,54,.72) 38%,rgba(16,36,54,.25) 72%,rgba(16,36,54,.1) 100%),
+    linear-gradient(0deg,rgba(16,36,54,.86) 0%,rgba(16,36,54,.4) 32%,rgba(16,36,54,0) 64%),
+    url(/markus-amann/assets/bilder/raum-sessel-1400.webp) 50% 62%/cover no-repeat,
+    rgb(16,36,54);
+  min-height:clamp(380px,34vw,520px);display:flex;align-items:flex-end}
+.bereich-pp .kontakt-band .innen{width:100%}
+.bereich-pp .kontakt-band .kb-satz span{color:var(--orange-hell)}
+body.bereich-pp:has(.kontakt-band) .kontakt-band{margin-bottom:var(--insel);border-radius:var(--r-insel)}
+body.bereich-pp:has(.kontakt-band) .fuss{border-radius:var(--r-insel);padding-top:clamp(56px,6vw,88px)}
+body.bereich-pp:has(.kontakt-band) .fuss-raster{border-top:0;padding-top:0}
+@media (max-width:900px){
+  .bereich-pp .kontakt-band{
+    background:
+      linear-gradient(0deg,rgba(16,36,54,.94) 0%,rgba(16,36,54,.8) 48%,rgba(16,36,54,.2) 100%),
+      url(/markus-amann/assets/bilder/raum-sessel-800.webp) 50% 60%/cover no-repeat,
+      rgb(16,36,54);
+    min-height:clamp(460px,120vw,600px)}
+}
