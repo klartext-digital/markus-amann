@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/schrift/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/bilder/kopf-gespraech-1600.webp" imagesrcset="assets/bilder/kopf-gespraech-960.webp 960w, assets/bilder/kopf-gespraech-1600.webp 1600w, assets/bilder/kopf-gespraech-2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
 <link rel="icon" href="assets/logo/Logo-Amann_Primaer-Icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/stil.css?v=202612071535">
+<link rel="stylesheet" href="assets/stil.css?v=202612071541">
 <script>
   (function(){
     var q=new URLSearchParams(location.search);
@@ -272,32 +272,43 @@
   </section>
 
   <!-- ───────── Blog „Aus dem Denkraum“ ───────── -->
-  <section class="blog" id="blog" aria-labelledby="blog-titel">
+  <section class="blog denkraum" id="blog" aria-labelledby="blog-titel">
     <div class="innen">
-      <div class="sk">
-        <h2 id="blog-titel" data-ein>Aus dem Denkraum.</h2>
-        <!-- ENTWURF -->
-        <p class="sk-text" data-ein>Texte und Vorträge zum Nachlesen. Hier schreibe ich über Fragen, die mich beschäftigen.</p>
+      <div class="denk-kopf">
+        <h2 id="blog-titel" data-ein>Aus dem <span>Denkraum.</span></h2>
+        <div class="denk-kopf-rechts" data-ein>
+          <!-- ENTWURF -->
+          <p class="sk-text">Texte und Vorträge zum Nachlesen. Hier schreibe ich über Fragen, die mich beschäftigen.</p>
+          <a class="knopf knopf--blau" href="/markus-amann/blog/">Alle Beiträge<span class="pfeil" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
       </div>
       <!-- Beispiel-Einträge aus Markus' echten Texten; im fertigen Blog schreibt er selbst -->
-      <ul class="beitraege">
-        <li data-ein><a class="beitrag" href="/markus-amann/blog/vier-merkmale-philosophischer-praxis/">
-          <span class="b-meta">Festvortrag · 2015<span>11 Min.</span></span>
-          <span class="b-titel">Vier Merkmale Philosophischer Praxis</span>
-          <span class="b-anriss">„Freude erleben wir ja immer und vor allem dann am intensivsten, wenn in unserem Leben etwas besser gelingt als wir es erwartet hatten.“</span>
-          <span class="b-pfeil" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li data-ein><a class="beitrag" href="/markus-amann/blog/philosophische-praxis-als-alternative/">
-          <span class="b-meta">Vortrag · 2016<span>34 Min.</span></span>
-          <span class="b-titel">Philosophische Praxis als Alternative</span>
-          <span class="b-anriss">„Philosophie lebt im Gespräch, ja das geistreiche Gespräch ist der Ursprungsort der Philosophie.“</span>
-          <span class="b-pfeil" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li data-ein><a class="beitrag" href="/markus-amann/philosophische-praxis/philosophisches-gespraech/">
-          <span class="b-meta">Text · Philosophisches Gespräch<span>3 Min.</span></span>
-          <span class="b-titel">Das Gespräch als Herzstück</span>
-          <span class="b-anriss">„Das Philosophische Gespräch ist keine Beratung. Schon eher verhält es sich so, dass der Gast in Anwesenheit des Philosophischen Praktikers mit sich selbst zu Rate geht.“</span>
-          <span class="b-pfeil" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <ul class="denk-raster">
+        <li data-ein><a class="denk-karte denk-karte--gross" href="/markus-amann/blog/vier-merkmale-philosophischer-praxis/">
+          <span class="dk-bild"><img src="/markus-amann/assets/bilder/seiten/artikel-960.webp" srcset="/markus-amann/assets/bilder/seiten/artikel-960.webp 960w, /markus-amann/assets/bilder/seiten/artikel-1800.webp 1800w" sizes="(max-width:900px) 100vw, 780px" alt="" width="960" height="640" loading="lazy" style="object-position:80% 50%"></span>
+          <span class="dk-inhalt">
+            <span class="dk-meta"><span class="dk-art">Festvortrag · 2015</span><span>11 Min.</span></span>
+            <h3 class="dk-titel">Vier Merkmale Philosophischer Praxis</h3>
+            <span class="dk-zitat">„Freude erleben wir ja immer und vor allem dann am intensivsten, wenn in unserem Leben etwas besser gelingt als wir es erwartet hatten.“</span>
+            <span class="dk-weiter">Weiterlesen<span class="dk-pfeil" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </span></a></li>
+        <li data-ein><a class="denk-karte" href="/markus-amann/blog/philosophische-praxis-als-alternative/">
+          <span class="dk-bild"><img src="/markus-amann/assets/bilder/seiten/regal-fenster-960.webp" srcset="/markus-amann/assets/bilder/seiten/regal-fenster-960.webp 960w, /markus-amann/assets/bilder/seiten/regal-fenster-1800.webp 1800w" sizes="(max-width:900px) 100vw, 260px" alt="" width="960" height="640" loading="lazy" style="object-position:62% 40%"></span>
+          <span class="dk-inhalt">
+            <span class="dk-meta"><span class="dk-art">Vortrag · 2016</span><span>34 Min.</span></span>
+            <h3 class="dk-titel">Philosophische Praxis als Alternative</h3>
+            <span class="dk-zitat">„Philosophie lebt im Gespräch, ja das geistreiche Gespräch ist der Ursprungsort der Philosophie.“</span>
+            <span class="dk-weiter">Weiterlesen<span class="dk-pfeil" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </span></a></li>
+        <li data-ein><a class="denk-karte" href="/markus-amann/philosophische-praxis/philosophisches-gespraech/">
+          <span class="dk-bild"><img src="/markus-amann/assets/bilder/seiten/denkraum-960.webp" srcset="/markus-amann/assets/bilder/seiten/denkraum-960.webp 960w, /markus-amann/assets/bilder/seiten/denkraum-1800.webp 1800w" sizes="(max-width:900px) 100vw, 260px" alt="" width="960" height="640" loading="lazy" style="object-position:55% 50%"></span>
+          <span class="dk-inhalt">
+            <span class="dk-meta"><span class="dk-art">Text · Philosophisches Gespräch</span><span>3 Min.</span></span>
+            <h3 class="dk-titel">Das Gespräch als Herzstück</h3>
+            <span class="dk-zitat">„Das Philosophische Gespräch ist keine Beratung. Schon eher verhält es sich so, dass der Gast in Anwesenheit des Philosophischen Praktikers mit sich selbst zu Rate geht.“</span>
+            <span class="dk-weiter">Weiterlesen<span class="dk-pfeil" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </span></a></li>
       </ul>
-      <a class="text-link" href="/markus-amann/blog/" data-ein>Alle Beiträge<span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -385,10 +396,10 @@
   </div>
 </footer><!--/FUSS-->
 
-<script src="assets/js/lenis.min.js?v=202612071535"></script>
-<script src="assets/js/gsap.min.js?v=202612071535"></script>
-<script src="assets/js/ScrollTrigger.min.js?v=202612071535"></script>
-<script src="assets/js/gemeinsam.js?v=202612071535"></script>
-<script src="assets/js/start.js?v=202612071535"></script>
+<script src="assets/js/lenis.min.js?v=202612071541"></script>
+<script src="assets/js/gsap.min.js?v=202612071541"></script>
+<script src="assets/js/ScrollTrigger.min.js?v=202612071541"></script>
+<script src="assets/js/gemeinsam.js?v=202612071541"></script>
+<script src="assets/js/start.js?v=202612071541"></script>
 </body>
 </html>
