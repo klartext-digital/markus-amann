@@ -452,6 +452,11 @@ html:not(.bewegt) .nav-pille,html:not(.bewegt) .nav-flaeche,html:not(.bewegt) .n
 .bereichsnav a:hover,.bereichsnav a:focus-visible{background:rgba(42,100,144,.08);color:var(--blau)}
 .bereichsnav a[aria-current="page"]{background:var(--blau);color:var(--hell)}
 .bereichsnav--sc a[aria-current="page"]{background:var(--blau)}
+/* Reiter-Wechsel an Ort und Stelle: alter Inhalt blendet kurz aus, neuer ein */
+main > .bn-raus{opacity:0;transform:translateY(6px);transition:opacity .17s var(--ease),transform .17s var(--ease)}
+main > .bn-rein{opacity:0;transform:translateY(14px);transition:none}
+main > .bn-weich{transition:opacity .42s var(--ease),transform .55s var(--ease)}
+html:not(.bewegt) main > .bn-raus,html:not(.bewegt) main > .bn-rein{opacity:1;transform:none}
 
 .abschnitt{padding:var(--sec-y) var(--pad);background:var(--bg)}
 .abschnitt:not([class*="abschnitt--"])+.abschnitt:not([class*="abschnitt--"]){padding-top:0}
