@@ -1149,3 +1149,28 @@ body.bereich-pp:has(.kontakt-band) .fuss-raster{border-top:0;padding-top:0}
       rgb(16,36,54);
     min-height:clamp(460px,120vw,600px)}
 }
+
+/* ── Seitenende als EIN Ganzes (Auftraggeber 08.12.2026: „so viele Boxen hintereinander … footer im ganzen, unten unendlich“) ──
+   Fuss randlos über die volle Breite bis zum Seitenende. Das Kontaktband davor ist ebenfalls randlos und geht nahtlos in den Fuss über. */
+.fuss{margin:0;border-radius:0;padding-left:var(--pad);padding-right:var(--pad)}
+.kontakt-band,body:has(.kontakt-band) .kontakt-band,body.bereich-pp:has(.kontakt-band) .kontakt-band{margin:var(--sec-gap) 0 0;border-radius:0;padding-left:var(--pad);padding-right:var(--pad)}
+body:has(.kontakt-band) .fuss,body.bereich-pp:has(.kontakt-band) .fuss{border-radius:0;padding-top:0}
+body:has(.kontakt-band) .fuss-raster,body.bereich-pp:has(.kontakt-band) .fuss-raster{border-top:1px solid rgba(250,249,245,.16);padding-top:clamp(44px,4.4vw,64px)}
+/* Praxis: Raumfoto läuft unten weich ins Blau des Fusses aus */
+.bereich-pp .kontakt-band{
+  background:
+    linear-gradient(0deg,var(--blau) 0%,rgba(42,100,144,0) 26%),
+    linear-gradient(90deg,rgba(16,36,54,.88) 0%,rgba(16,36,54,.66) 38%,rgba(16,36,54,.2) 72%,rgba(16,36,54,.06) 100%),
+    linear-gradient(0deg,rgba(16,36,54,.6) 0%,rgba(16,36,54,0) 60%),
+    url(/markus-amann/assets/bilder/raum-sessel-1400.webp) 50% 58%/cover no-repeat,
+    rgb(16,36,54);
+  padding-bottom:clamp(72px,7vw,110px)}
+@media (max-width:900px){
+  .bereich-pp .kontakt-band{
+    background:
+      linear-gradient(0deg,var(--blau) 0%,rgba(42,100,144,.85) 18%,rgba(16,36,54,.78) 52%,rgba(16,36,54,.2) 100%),
+      url(/markus-amann/assets/bilder/raum-sessel-800.webp) 50% 60%/cover no-repeat,
+      rgb(16,36,54)}
+}
+/* Startseite/Kontaktseite: hellblaue Kontaktfläche ebenfalls randlos, Fuss schliesst direkt an */
+.kontakt{margin:0;border-radius:0;padding-left:var(--pad);padding-right:var(--pad)}
