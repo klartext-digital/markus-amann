@@ -1149,3 +1149,12 @@ body.bereich-pp:has(.kontakt-band) .fuss-raster{border-top:0;padding-top:0}
       rgb(16,36,54);
     min-height:clamp(460px,120vw,600px)}
 }
+
+/* Fuss: Primärlogo auf hellem Schild (Auftraggeber 08.12.2026: immer Primärlogo; auf Blau wäre der blaue Schriftzug unsichtbar) */
+.fuss-marke{display:inline-flex;align-items:center;padding:clamp(14px,1.4vw,20px) clamp(20px,2vw,30px);border-radius:clamp(16px,1.6vw,22px);background:var(--bg);box-shadow:0 18px 40px -28px rgba(16,36,54,.7);transition:transform var(--t-base) var(--ease)}
+.fuss-marke img{width:clamp(210px,19vw,280px);margin-left:0}
+.fuss-marke:hover,.fuss-marke:focus-visible{transform:translateY(-2px)}
+.fuss-marke:focus-visible{outline:2px solid var(--orange-hell);outline-offset:3px}
+.fuss-marke{padding:clamp(12px,1.1vw,16px) clamp(18px,1.6vw,24px)}
+.fuss-marke img{width:clamp(220px,20vw,290px)}
+.fuss-marke + .fuss-satz,.fuss-satz{margin-top:22px}
