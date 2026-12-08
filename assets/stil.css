@@ -1174,3 +1174,15 @@ body:has(.kontakt-band) .fuss-raster,body.bereich-pp:has(.kontakt-band) .fuss-ra
 }
 /* Startseite/Kontaktseite: hellblaue Kontaktfläche ebenfalls randlos, Fuss schliesst direkt an */
 .kontakt{margin:0;border-radius:0;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ── Praxis: Foto fliesst weich in den Fuss (Auftraggeber 08.12.2026 „fliessend im Verlauf zum Footer“) ── */
+.bereich-pp .kontakt-band{background:
+    linear-gradient(0deg,var(--blau) 0%,rgba(42,100,144,.92) 14%,rgba(42,100,144,.55) 32%,rgba(42,100,144,0) 52%),
+    linear-gradient(90deg,rgba(16,36,54,.82) 0%,rgba(16,36,54,.6) 38%,rgba(16,36,54,.16) 72%,rgba(16,36,54,.04) 100%),
+    url(/markus-amann/assets/bilder/raum-sessel-1400.webp) 50% 58%/cover no-repeat, rgb(16,36,54);
+  padding-bottom:clamp(110px,10vw,170px)}
+body.bereich-pp:has(.kontakt-band) .fuss-raster{border-top:0;padding-top:0}
+@media (max-width:900px){ .bereich-pp .kontakt-band{background:
+    linear-gradient(0deg,var(--blau) 0%,rgba(42,100,144,.9) 22%,rgba(16,36,54,.7) 58%,rgba(16,36,54,.22) 100%),
+    url(/markus-amann/assets/bilder/raum-sessel-800.webp) 50% 60%/cover no-repeat, rgb(16,36,54);
+  padding-bottom:clamp(80px,16vw,120px)} }
